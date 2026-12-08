@@ -2,16 +2,18 @@
 
 [简体中文](README.zh-CN.md)
 
-A Codex Agent Skill for finding strong public implementations, reproducing their results, and improving them through controlled experiments. It is configured for the [Google Quantum AI Verifiable Quantum Circuit Compilation competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
+A Codex Agent Skill for finding, reproducing, and improving baselines across Kaggle competitions. It adapts validation and submission checks to the event's metric, test design, and rules.
 
 ## Workflow
 
-1. **Discover.** Search Kaggle, GitHub, and papers for strong implementations and individual techniques. Trace claims to versioned source code, dependencies, and licenses.
-2. **Reproduce.** Separate full source builds, compiled-circuit edits, numerical refits, and repackaging. Run the same official verifier to choose a baseline you can rebuild.
-3. **Improve.** Freeze the evaluator and change one thing. Keep gains that hold on an independent check, and record the reasons failed attempts were dropped.
-4. **Record.** Preserve build commands, artifact hashes, per-task costs, verification receipts, and the rollback point. Identify local verifier results and actual Kaggle scores explicitly.
+1. **Set up validation.** Read the official evaluation, data, and rules. Match the local split or verifier to how Kaggle forms its test cases.
+2. **Find and reproduce.** Search Kaggle Code, Discussion, and Writeups, plus GitHub and papers. Trace strong methods to their source and compare runnable candidates on the same validation protocol.
+3. **Improve and verify.** Change one thing, confirm gains independently, and check the exact submission file or Notebook output.
+4. **Record.** Keep source versions, commands, scores, runtime, failed attempts, and a rollback point. Link Kaggle results to the artifact or Notebook version that produced them.
 
-The [playbook](kaggle-auto-optimize/references/vqcc-playbook.md) covers inverse square root, DQI, and DF-THC chemistry. The [experiment record](kaggle-auto-optimize/references/experiment-record.md) turns source reading and A/B outcomes into reusable notes. The optional Python 3.11+ helper checks a one-task comparison against archive hashes and verifier receipts.
+The [general playbook](kaggle-auto-optimize/references/kaggle-playbook.md) covers prediction, grouped and time-based splits, hosted Notebook reruns, and optimization with an official evaluator. It draws examples from M5, Feedback Prize, ARC Prize 2024, and Santa 2024. Use the [experiment record](kaggle-auto-optimize/references/experiment-record.md) to capture the results of each iteration.
+
+For the Google Quantum AI competition, the [VQCC playbook](kaggle-auto-optimize/references/vqcc-playbook.md) adds inverse square root, DQI, and DF-THC chemistry checks. Its optional Python 3.11+ helper compares one changed task using the exact ZIPs and verifier receipts.
 
 ## Install in Codex
 
@@ -23,16 +25,21 @@ $skill-installer install https://github.com/xiaofeilovecoding/kaggle-auto-optimi
 
 You can also clone the repository and copy the inner `kaggle-auto-optimize/` directory into your Codex skills directory. Start a new session to pick up the installed skill.
 
-## Example
+## Examples
 
 ```text
-Use $kaggle-auto-optimize to find the strongest reproducible DQI baseline.
-Compare it with our current candidate using the official verifier, then
-try one reversible change and verify it under an independent salt.
-Prepare the run record and a local candidate. Keep the upload for later.
+Use $kaggle-auto-optimize for this Kaggle forecasting competition.
+Rebuild a strong public baseline, compare it on historical windows,
+and confirm one feature change on an untouched recent window.
 ```
 
-Use your own competition workspace and obtain the official materials from Kaggle. This repository contains the workflow, references, and an offline comparison helper. Kaggle uploads and publication are separate user-authorized steps.
+```text
+Use $kaggle-auto-optimize for Google Quantum AI VQCC.
+Compare a source-rebuildable DQI candidate with our current baseline
+and verify one reversible change using the official verifier.
+```
+
+Run the Skill in the competition workspace with data and evaluation materials obtained from Kaggle. Kaggle uploads and publication follow the authorization in your request.
 
 ## Method references
 

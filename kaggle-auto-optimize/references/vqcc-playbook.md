@@ -1,6 +1,6 @@
 # VQCC playbook
 
-Use the current competition metric and verifier releases as the authority. Obtain competition materials through Kaggle. Keep the latest official environment and the pinned environment used for each recorded result.
+Use this reference alongside the [general Kaggle workflow](kaggle-playbook.md) when the target is the Google Quantum AI Verifiable Quantum Circuit Compilation competition. Use the current competition metric and verifier releases as the authority. Obtain competition materials through Kaggle and pin the environment used for each recorded result.
 
 ## Evidence and candidate selection
 
@@ -11,6 +11,8 @@ Use the current competition metric and verifier releases as the authority. Obtai
 Official entry points. [Competition and scoring](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) · [Rules](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules) · [Data and verifiers](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/data) · [Qualtran](https://github.com/quantumlib/Qualtran)
 
 ## Select a test by task
+
+When switching the baseline, compare all three component costs on the same protocol. For a one-task experiment, keep the other two tasks' members byte-identical. Run all three full official checks on the exact final ZIP before treating it as submission-ready.
 
 | Task | Investigate | First meaningful test and promotion evidence |
 | --- | --- | --- |

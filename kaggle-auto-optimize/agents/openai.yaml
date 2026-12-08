@@ -1,4 +1,4 @@
 interface:
   display_name: "Kaggle Auto Optimize"
   short_description: "Discover and improve verifiable Kaggle baselines"
-  default_prompt: "Use $kaggle-auto-optimize to find a reproducible VQCC baseline and test one measurable improvement."
+  default_prompt: "Use $kaggle-auto-optimize to find a reproducible baseline for this Kaggle competition and validate one improvement using its evaluation protocol."
